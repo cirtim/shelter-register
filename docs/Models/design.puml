@@ -1,0 +1,82 @@
+@startuml
+skinparam dpi 190
+skinparam shadowing false
+skinparam monochrome false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EFF6F3
+skinparam classBorderColor #22574B
+skinparam ArrowColor #22574B
+skinparam usecaseBackgroundColor #EFF6F3
+skinparam componentStyle uml2
+hide circle
+class Animal {
++id: int
++name: str
++species: str
++months: int
++label(): str
++validate(): None
+}
+class HealthCheck {
++animal: int
++cleared: bool
++note: str
++status(): str
++validate(): None
+}
+class Applicant {
++id: int
++name: str
++email: str
++experience: bool
++label(): str
++validate(): None
+}
+class Application {
++id: int
++animal: int
++applicant: int
++status: str
++pending(): bool
++require_pending(): None
+}
+class Adoption {
++animal: int
++request: int
++date: str
++receipt(): str
++record(): tuple
+}
+abstract class PlacementRule {
++animal: Animal
++person: Applicant
++check: HealthCheck [0..1]
++verify(): None
++{abstract} reason(): str
+}
+Animal "1" *-right- "0..*" HealthCheck : history
+Animal "1" -- "0..*" Application : subject
+Application "0..*" -right- "1" Applicant : filed by
+Application "1" -- "0..1" Adoption : results in
+PlacementRule ..> Applicant : evaluates
+PlacementRule ..> HealthCheck : reads
+
+class JuniorRule {
++reason(): str
++{static} description(): str
+}
+class StandardRule {
++reason(): str
++{static} description(): str
+}
+PlacementRule <|-- JuniorRule
+PlacementRule <|-- StandardRule
+class Shelter <<facade>> {
++db: Connection
++apply(aid: int, pid: int): None
++decide(aid: int, rid: int, approve: bool): None
+}
+Shelter ..> Application : decides
+Shelter ..> PlacementRule : selects
+
+@enduml

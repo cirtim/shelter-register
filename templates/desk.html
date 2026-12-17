@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shelter register</title><link rel=stylesheet href="/static/style.css">
+{% macro fields(op) %}<input type=hidden name=token value="{{session.token}}"><input type=hidden name=op value="{{op}}"><input type=hidden name=aid value="{{pet.id if pet else 0}}">{% endmacro %}
+<header><a href="/">❋ &nbsp; Shelter register</a><span>Staff desk &nbsp; / &nbsp; Local</span></header>
+<main>
+{% for kind,msg in get_flashed_messages(with_categories=true) %}<aside class="{{kind}}" role=status>{{msg}}</aside>{% endfor %}
+{% if pet %}
+<a href="/">← All animals</a><h1>{{pet.label()}}</h1>
+<p><b>{{status[pet.id]}}</b> &nbsp; {{pet.species}} · {{pet.months}} months at intake · {{rule(pet).description()}}</p>
+{% set placement=s.placement(pet.id) %}
+{% if placement %}<aside>{{placement.receipt()}} · See approved applicant below</aside>{% endif %}
+<div class=columns><section><h2>Health history</h2>
+{% if not placement %}<form method=post>{{fields('health')}}<label>Decision<select name=result><option>On hold</option><option>Ready</option></select></label><label>Exam notes<input required maxlength=180 name=note></label><button>Record check</button></form>{% endif %}
+{% for c in s.checks(pet.id) %}<article><b>{{c.status()}}</b> {{c.note}}</article>{% else %}<p>No checks recorded.</p>{% endfor %}</section>
+<section><h2>Applications</h2>
+{% if not placement %}
+<details {% if not people %}open{% endif %}><summary>Register applicant</summary><form method=post>{{fields('person')}}<label>Full name<input name=name required maxlength=60></label><label>Email<input type=email name=email required maxlength=100></label><label><input type=checkbox name=experience> Prior pet care</label><button>Save applicant</button></form></details>
+{% if people %}<form method=post>{{fields('apply')}}<label>Applicant<select name=pid>{% for p in people.values() %}<option value="{{p.id}}">{{p.label()}}</option>{% endfor %}</select></label><button>Add request</button></form>{% endif %}{% endif %}
+{% for r in s.requests(pet.id) %}{% set a=people[r.applicant] %}<article><b>{{r.status}}</b> {{a.label()}} · {{'Experienced' if a.experience else 'First pet'}}
+{% if r.pending() %}<form method=post onsubmit="return confirm('Record this final decision?')"><input type=hidden name=token value="{{session.token}}"><input type=hidden name=aid value="{{pet.id}}"><input type=hidden name=rid value="{{r.id}}"><button name=op value=approve>Approve adoption</button><button name=op value=decline class=light>Decline</button></form>{% endif %}</article>{% else %}<p>No applications yet.</p>{% endfor %}</section></div>
+{% else %}
+<h1>Animal register</h1>
+<nav>{% for st in ['','Intake','On hold','Ready','Adopted'] %}<a class="{{'active' if stage==st}}" href="/?stage={{st|urlencode}}">{{st or 'All animals'}} &nbsp; {{status.values()|select('equalto',st)|list|length if st else pets|length}}</a>{% endfor %}</nav>
+<div class="columns home"><section><form><input name=stage type=hidden value="{{stage}}"><label>Search by name, ID or species<input name=q value="{{request.args.get('q','')}}" placeholder="e.g. Luna"></label><button>Search</button></form>
+{% for p in matches %}<a class=row href="/?id={{p.id}}"><i>{{p.species[0]}}</i><span><strong>{{p.label()}}</strong><br>{{p.species}} · {{p.months}} mo.</span><b>{{status[p.id]}}</b> →</a>{% else %}<p>{{'No matches. Try another filter.' if pets else 'Register the first arrival to get started.'}}</p>{% endfor %}</section>
+<section><h2>New arrival</h2><form method=post>{{fields('intake')}}<label>Name<input name=name maxlength=60 required></label><label>Species<select name=species><option>Dog</option><option>Cat</option></select></label><label>Age in months<input type=number name=months min=0 max=360 required></label><button>Register animal</button></form></section></div>
+{% endif %}</main></html>

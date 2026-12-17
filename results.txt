@@ -1,0 +1,18 @@
+1 Pip · #001
+2 Pip · #001
+3 0–360
+4 Record saved
+5 already registered
+6 Pending
+7 clearance first
+8 Exam OK
+9 prior pet care experience
+10 Record saved
+11 Record saved
+12 Declined
+13 Placement #2
+14 already adopted
+15 Placement #2
+16 Closed
+25/25 races: one approved, one blocked, one placement.
+UC03 combined search and filter, updated hold and rollback passed.

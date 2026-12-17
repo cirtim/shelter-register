@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 190
+skinparam shadowing false
+skinparam monochrome false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EFF6F3
+skinparam classBorderColor #22574B
+skinparam ArrowColor #22574B
+skinparam usecaseBackgroundColor #EFF6F3
+skinparam componentStyle uml2
+hide circle
+node "Staff workstation" {
+[Browser] as B
+package "Python 3.12" {
+[Flask controller] as F
+[Jinja templates and CSS] as T
+[Shelter facade] as S
+[Domain records and rules] as R
+[sqlite3] as D
+}
+database "shelter.db" as DB
+B --> F : HTTP on loopback
+F -right-> T : render HTML
+F --> S : submit / query
+S -right-> R : validate
+S --> D : SQL transaction
+D --> DB : SQLite file
+}
+@enduml

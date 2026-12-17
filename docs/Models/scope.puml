@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 190
+skinparam shadowing false
+skinparam monochrome false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EFF6F3
+skinparam classBorderColor #22574B
+skinparam ArrowColor #22574B
+skinparam usecaseBackgroundColor #EFF6F3
+skinparam componentStyle uml2
+hide circle
+left to right direction
+actor "Shelter staff" as staff
+actor "Intake clerk" as desk
+actor "Veterinary officer" as vet
+actor "Adoption officer" as officer
+staff <|-- desk
+staff <|-- vet
+staff <|-- officer
+rectangle "Shelter register" {
+usecase "01 Register animal" as A
+usecase "02 Search register" as B
+usecase "03 Filter by status" as C
+usecase "04 View file" as D
+usecase "05 Record check" as E
+usecase "06 Register applicant" as F
+usecase "07 File application" as G
+usecase "08 Decline request" as H
+usecase "09 Approve adoption" as I
+usecase "10 View receipt" as J
+usecase "Check eligibility" as K
+}
+desk -- A
+staff -- B
+staff -- C
+staff -- D
+vet -- E
+officer -- F
+officer -- G
+officer -- H
+officer -- I
+officer -- J
+I ..> K : <<include>>
+
+@enduml

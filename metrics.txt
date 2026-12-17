@@ -1,0 +1,10 @@
+domain.py    SHA256 5f23c0a68a57c55d
+Class              WMC   DIT   NOA   NOM  LCOM1
+Animal               4     0     4     2      0
+Applicant            3     0     4     2      0
+HealthCheck          3     0     3     2      1
+Application          3     0     4     2      1
+Adoption             2     0     3     2      0
+PlacementRule        6     1     3     3      1
+StandardRule         2     2     0     2      1
+JuniorRule           3     2     0     2      1
